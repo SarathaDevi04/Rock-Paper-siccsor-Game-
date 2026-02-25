@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper and Sicssor</title>
+    <style>
+        body{
+            background-color: rgb(25, 25, 25);
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #para-title{
+            font-size: 30px;
+            font-weight: bold;
+        }
+        .img {
+           height: 50px;
+            
+        }
+        .image{
+            background-color: transparent;
+            border: white 2px solid;
+             
+             margin: 10px;
+             cursor: pointer;
+             height: 100px;
+             width: 100px;
+              
+             
+        }
+        .img-moves{
+            border-radius: 50%;
+            
+        }
+        .js-result{
+            font-size: 20px;
+            margin-top: 50px;
+            font-weight: bold;
+        }
+        .score{
+            margin-top: 60px;
+        }
+        .reset-button{
+            background-color: white;
+            border: none;
+            font-size: 15px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <p id="para-title">Rock Paper Siccsor</p>
+    <button onclick=" computerMoves() ; 
+    console.log(computerMoves());
+    option('Rock') " class="image img-moves">  
+    <img src="ass_files/rock-emoji.png" alt="error occured rock image"class="img">
+    </button>
+     <button onclick=" computerMoves()
+     console.log(computerMoves())
+     option('Paper');" class="image img-moves"> 
+     <img src="ass_files/paper-emoji.png" alt="error occured Paper image" class="img">
+    </button>
+ <button onclick="computerMoves();
+     console.log(computerMoves()) 
+     option('Siccsor')" class="image img-moves">
+    <img src="ass_files/scissors-emoji.png" alt="error occured Siccsor image" class="img">
+    </button>
+    <p class="result  js-result"> </p> 
+ 
+    <p class="js-i"> </p>
+    <p class="score"></p>
+    <p id="myMove"></p>
+    <!-- <p id="computerMove"></p> -->
+    <button onclick="score.win=0;
+                    score.losses=0;
+                    score.tie=0 ;
+                    localStorage.removeItem('score');alert( ' button is reseted') ; updateScoreElement()" class="reset-button">Reset button </button>
+  
+    <script>
+             
+         let computerMove;
+        function computerMoves () {
+            let randomNumber=Math.random();
+     
+     if(randomNumber>=0&&randomNumber<1/3){
+      
+        computerMove='Rock';
+        
+    }
+    else if( randomNumber>=1/3&&randomNumber<1/2)
+    {
+        computerMove='Paper';
+        
+    }
+    else{
+    
+        computerMove='Siccsor';
+        
+    }
+    // console.log(computerMove)
+    // return "saratha"
+    
+        }
+        
+        let score =JSON.parse( localStorage.getItem('score'))||{win:0,losses:0,tie:0}
+        updateScoreElement()
+   
+        function option(yourMove){
+             let result
+             if(yourMove==="Siccsor"){
+                 if(computerMove==='Rock'){
+                    result='you lost'
+                
+                    
+                }
+                else if(computerMove==='Paper'){
+                    result='you win'
+                
+                }
+                else if(computerMove==='Siccsor'){
+                    result='tie'
+                    
+                }
+       
+             }
+         if(yourMove==="Paper"){
+                  if(computerMove==='Rock'){
+                    result='you win'
+                
+                    
+                }
+                else if(computerMove==='Paper'){
+                    result='tie'
+                
+                }
+                else if(computerMove==='Siccsor'){
+                    result='you lost'
+                    
+                }
+               
+               }
+         if(yourMove=="Rock"){
+                       
+                if (computerMove=='Rock'){                                          
+                    result='tie'
+                }
+                if (computerMove==='Paper'){
+                    result='you lost'
+                }
+                if(computerMove==='Siccsor'){
+                    result='you win'
+                }
+                // return result
+                document.querySelector('.result').innerHTML = result; 
+           }
+           
+
+           document.querySelector("#myMove").innerHTML=`  You 
+        <img src="ass_files/${yourMove}-emoji.png" alt="" class=" img">
+        <img src="ass_files/${computerMove}-emoji.png" alt="" class=" img">
+    computer`
+        //    document.querySelector("#computerMove").innerHTML=` computer move : ${computerMove}`
+
+           if (result==="you win"){
+            score.win+=1
+           }else if(result==="you lost"){
+            score.losses+=1
+           } else if (result==="tie"){
+            score.tie+=1
+           }
+            localStorage.setItem("score",JSON.stringify( score))
+            updateScoreElement()
+            // console.log(result);
+//                  alert(`your move is${ yourMove}.computerMove is ${ computerMove}.${result} 
+// win:${ score.win}, losses:${ score.losses}, tie:${ score.tie}`)
+           
+
+        }
+        function updateScoreElement(){
+            document.querySelector('.result').innerHTML=`win:${ score.win}, losses:${ score.losses}, tie:${ score.tie}`;
+        }
+
+        
+
+    
+    </script>
+    
+</body>
+</html>
